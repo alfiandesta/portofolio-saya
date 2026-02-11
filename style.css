@@ -472,3 +472,26 @@ nav ul li a:hover::after {
         gap: 10px;
     }
 }
+
+/* Cari class pembungkus kotak-kotak kamu */
+.project-container {
+    display: grid;
+    /* Perintah ini memaksa membagi layar jadi 3 kolom sama besar */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 2rem; /* Jarak antar kotak */
+    justify-content: center;
+}
+
+/* Agar tampilan di HP tidak hancur (Responsive) */
+@media (max-width: 768px) {
+    .project-container {
+        grid-template-columns: 1fr; /* Di HP jadi 1 kolom ke bawah */
+    }
+}
+
+.project-card img {
+    width: 100%;       /* Lebar memenuhi kotak */
+    height: 200px;     /* Paksa tinggi gambar sama semua (bisa diganti 250px dsb) */
+    object-fit: cover; /* Agar gambar tidak gepeng/tertarik saat dipotong */
+    border-radius: 10px; /* Opsional: membuat sudut melengkung */
+}
